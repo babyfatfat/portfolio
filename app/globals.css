@@ -1,0 +1,108 @@
+:root {
+  --c-white: #FFFDFA;
+  --c-cloud: #F4F7FD;
+  --c-ink: #3A3350;
+  --c-ink-soft: rgba(58,51,80,0.62);
+  --c-yellow: #F5B921;
+  --c-yellow-soft: #FDEDB8;
+  --c-pink: #EF7FAD;
+  --c-pink-soft: #FBDCE9;
+  --c-mauve: #9B7EC9;
+  --c-mauve-soft: #EAE1F7;
+  --c-blue: #5E9BD8;
+  --c-blue-soft: #DCEBF9;
+  --c-line: rgba(58,51,80,0.14);
+}
+
+* { box-sizing: border-box; }
+
+.hovercard:hover {
+  transform: translateY(-4px) rotate(0deg) !important;
+  box-shadow: 0 12px 28px rgba(58,51,80,0.14) !important;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03) !important;
+}
+
+.navbtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Karla', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--c-ink-soft);
+  padding: 7px 12px;
+  border-radius: 999px;
+  transition: all .15s ease;
+}
+
+.navbtn:hover {
+  color: var(--c-ink);
+  background: var(--c-mauve-soft);
+}
+
+.navbtn.active {
+  background: var(--c-ink);
+  color: #fff;
+}
+
+.navbtn:focus-visible,
+.langbtn:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 2px;
+}
+
+.langbtn {
+  background: none;
+  border: 1px solid var(--c-line);
+  cursor: pointer;
+  font-family: 'Karla', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--c-ink-soft);
+  transition: all .15s ease;
+}
+
+.langbtn.active {
+  background: var(--c-pink);
+  border-color: var(--c-pink);
+  color: #fff;
+}
+
+.float {
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.float.slow {
+  animation-duration: 7s;
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(3deg); }
+}
+
+main {
+  animation: fadein .35s ease;
+}
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .float { display: none; }
+}
